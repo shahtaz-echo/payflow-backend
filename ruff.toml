@@ -1,0 +1,6 @@
+line-length = 100
+target-version = "py312"
+src = ["app", "provider_sim", "infra/rotation"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]

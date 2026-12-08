@@ -1,0 +1,19 @@
+# Boots the stack on VPS start. LocalStack loses its secrets on restart, so
+# startapp.sh (which re-bootstraps them) must run at boot, not just Docker.
+# Install: cp to /etc/systemd/system/ && systemctl enable --now payflow
+[Unit]
+Description=payflow stack (payflow + provider-sim)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/payflow
+ExecStart=/opt/payflow/startapp.sh up
+ExecStop=/opt/payflow/startapp.sh down
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
